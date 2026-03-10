@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.37912,
+          35.86722
+        ]
+      },
+      "properties": {
+        "01_名称": "圏央道IC周辺産業基盤整備事業",
+        "02_分類": "主要まちづくり事業",
+        "03_状態": "進行中",
+        "04_概要": "圏央道狭山日高IC近接の立地を活かし、狭山工業団地を東西に拡張。計19.5haを埼玉県が「田園都市産業ゾーン」に選定。",
+        "05_上広瀬西久保地区": "11.3ha / 東急不動産・セントラルフーズ進出決定",
+        "06_柏原鳥之上地区": "8.2ha / 三共ラヂエーター進出決定",
+        "07_事業主体": "狭山市、埼玉県",
+        "08_公式ページ": "https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/index.html",
+        "09_進出企業情報": "https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/shinsyutukigyou.html",
+        "10_情報ページ": "index.html#projects",
+        "marker-color": "#EF6C00",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.38,
+              35.869
+            ],
+            [
+              139.39,
+              35.869
+            ],
+            [
+              139.391,
+              35.864
+            ],
+            [
+              139.39,
+              35.86
+            ],
+            [
+              139.38,
+              35.86
+            ],
+            [
+              139.379,
+              35.864
+            ],
+            [
+              139.38,
+              35.869
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "01_名称": "上広瀬西久保地区（11.3ha）",
+        "02_分類": "圏央道IC周辺産業基盤整備",
+        "03_進出企業": "東急不動産株式会社、セントラルフーズ",
+        "fill": "#EF6C00",
+        "fill-opacity": 0.5,
+        "stroke": "#E65100",
+        "stroke-width": 2,
+        "stroke-opacity": 0.8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.388,
+              35.871
+            ],
+            [
+              139.396,
+              35.871
+            ],
+            [
+              139.397,
+              35.868
+            ],
+            [
+              139.396,
+              35.865
+            ],
+            [
+              139.388,
+              35.865
+            ],
+            [
+              139.387,
+              35.868
+            ],
+            [
+              139.388,
+              35.871
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原鳥之上地区（8.2ha）",
+        "02_分類": "圏央道IC周辺産業基盤整備",
+        "03_進出企業": "三共ラヂエーター株式会社",
+        "fill": "#EF6C00",
+        "fill-opacity": 0.5,
+        "stroke": "#E65100",
+        "stroke-width": 2,
+        "stroke-opacity": 0.8
+      }
+    }
+  ]
+}

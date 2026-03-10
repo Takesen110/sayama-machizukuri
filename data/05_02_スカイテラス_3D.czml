@@ -1,0 +1,53 @@
+[
+  {
+    "id": "document",
+    "name": "スカイテラス 3D表現",
+    "version": "1.0"
+  },
+  {
+    "id": "skyterrace",
+    "name": "スカイテラス",
+    "description": "",
+    "polygon": {
+      "positions": {
+        "cartographicDegrees": [
+          139.412,
+          35.858,
+          107.7,
+          139.414,
+          35.858,
+          107.7,
+          139.414,
+          35.8565,
+          107.7,
+          139.412,
+          35.8565,
+          107.7
+        ]
+      },
+      "height": 107.7,
+      "extrudedHeight": 187.7,
+      "material": {
+        "solidColor": {
+          "color": {
+            "rgba": [
+              21,
+              101,
+              192,
+              180
+            ]
+          }
+        }
+      },
+      "outline": true,
+      "outlineColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          180
+        ]
+      }
+    }
+  }
+]

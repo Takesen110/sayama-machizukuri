@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狭山市まちづくり総合情報マップ</title>
+<style>
+  :root {
+    --primary: #1a5632;
+    --primary-light: #2c7a4b;
+    --accent: #97bc62;
+    --bg: #f5f7f3;
+    --card-bg: #ffffff;
+    --text: #2d3436;
+    --text-sub: #636e72;
+    --border: #dfe6e0;
+    --section-bg: #eef3ea;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* ヘッダー */
+  header {
+    background: linear-gradient(135deg, #1a3a1c 0%, var(--primary) 50%, #2c5f2d 100%);
+    color: white; padding: 2.5rem 1.5rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  header::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  header * { position: relative; z-index: 1; }
+  header h1 { font-size: 1.9rem; margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+  header .subtitle { opacity: 0.9; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  header .meta { opacity: 0.7; font-size: 0.8rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+
+  /* ナビゲーション */
+  .toc {
+    background: var(--card-bg); border-radius: 12px; padding: 1.5rem 2rem;
+    margin: 1.5rem 0; box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--accent);
+  }
+  .toc h3 { font-size: 1rem; color: var(--primary); margin-bottom: 0.8rem; }
+  .toc ol { padding-left: 1.5rem; }
+  .toc li { margin-bottom: 0.3rem; font-size: 0.93rem; }
+  .toc a { color: var(--primary); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* セクションタイトル */
+  .section-title {
+    font-size: 1.35rem; color: var(--primary); border-left: 5px solid var(--accent);
+    padding-left: 1rem; margin: 2.5rem 0 1rem; letter-spacing: 0.02em;
+  }
+  .section-subtitle {
+    font-size: 1.1rem; color: var(--primary-light); margin: 1.8rem 0 0.8rem;
+    padding-bottom: 0.3rem; border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  /* カード */
+  .card {
+    background: var(--card-bg); border-radius: 10px; padding: 1.5rem;
+    margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--accent);
+  }
+  .card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 0.5rem; }
+  .card p { font-size: 0.93rem; margin-bottom: 0.6rem; color: var(--text); }
+
+  /* ステータスバッジ */
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 12px;
+    font-size: 0.78rem; font-weight: bold; margin-bottom: 0.5rem; margin-right: 0.3rem;
+  }
+  .badge-active { background: #e8f5e9; color: #2e7d32; }
+  .badge-complete { background: #e3f2fd; color: #1565c0; }
+  .badge-planning { background: #fff3e0; color: #e65100; }
+  .badge-residential { background: #f3e5f5; color: #7b1fa2; }
+  .badge-industrial { background: #fff3e0; color: #e65100; }
+
+  /* リンクボタン */
+  .links { margin-top: 0.7rem; }
+  .links a {
+    display: inline-block; margin: 3px 4px 3px 0; padding: 4px 12px;
+    background: #e8f5e9; color: var(--primary); border-radius: 6px;
+    text-decoration: none; font-size: 0.83rem; transition: all 0.2s;
+    border: 1px solid #c8e6c9;
+  }
+  .links a:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* 概況テーブル */
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.8rem; margin: 1rem 0;
+  }
+  .overview-item {
+    background: var(--card-bg); border-radius: 8px; padding: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04); text-align: center;
+    border-top: 3px solid var(--accent);
+  }
+  .overview-item .label { font-size: 0.82rem; color: var(--text-sub); margin-bottom: 0.3rem; }
+  .overview-item .value { font-size: 1.3rem; color: var(--primary); font-weight: bold; }
+  .overview-item .unit { font-size: 0.8rem; color: var(--text-sub); }
+
+  /* 課題リスト */
+  .issue-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.8rem; margin: 1rem 0;
+  }
+  .issue-item {
+    background: var(--card-bg); border-radius: 8px; padding: 1rem 1.2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    border-left: 3px solid #ef5350;
+    font-size: 0.93rem;
+  }
+  .issue-item .issue-title { font-weight: bold; color: #c62828; margin-bottom: 0.3rem; font-size: 0.9rem; }
+
+  /* テーマカード */
+  .theme-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem; margin: 1rem 0;
+  }
+  .theme-card {
+    background: var(--card-bg); border-radius: 10px; padding: 1.3rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); position: relative; overflow: hidden;
+  }
+  .theme-card::before {
+    content: attr(data-num); position: absolute; top: -10px; right: 10px;
+    font-size: 4rem; font-weight: bold; color: rgba(26, 86, 50, 0.06);
+    line-height: 1;
+  }
+  .theme-card h4 { font-size: 1rem; color: var(--primary); margin-bottom: 0.4rem; }
+  .theme-card p { font-size: 0.88rem; color: var(--text-sub); }
+
+  /* 地域カード */
+  .region-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+  .region-card {
+    background: var(--card-bg); border-radius: 10px; padding: 1.3rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .region-card .color-bar { width: 50px; height: 5px; border-radius: 3px; margin-bottom: 0.6rem; }
+  .region-card h4 { font-size: 1rem; margin-bottom: 0.4rem; }
+  .region-card p { font-size: 0.88rem; }
+  .region-card .policy { margin-top: 0.5rem; padding: 0.5rem 0.8rem; background: #f1f8e9; border-radius: 6px; font-size: 0.85rem; }
+
+  /* 地区計画 */
+  .district-card {
+    background: var(--card-bg); border-radius: 10px; padding: 1.3rem 1.5rem;
+    margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .district-card .district-text { flex: 1; min-width: 0; }
+  .district-card .district-thumb {
+    flex-shrink: 0; width: 200px; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .district-card .district-thumb:hover { transform: scale(1.03); box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+  .district-card .district-thumb img { width: 100%; height: auto; display: block; }
+  @media (max-width: 700px) {
+    .district-card { flex-direction: column; }
+    .district-card .district-thumb { width: 100%; max-width: 320px; }
+  }
+  .district-card h4 { font-size: 1.02rem; color: var(--primary); margin-bottom: 0.3rem; }
+  .district-card .district-meta { font-size: 0.83rem; color: var(--text-sub); margin-bottom: 0.5rem; }
+  .district-card .district-body { font-size: 0.9rem; }
+  .district-card .district-body dt { font-weight: bold; color: var(--primary-light); margin-top: 0.5rem; font-size: 0.88rem; }
+  .district-card .district-body dd { margin-left: 0; margin-bottom: 0.3rem; font-size: 0.88rem; }
+
+  /* ライトボックス */
+  .lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:999; justify-content:center; align-items:center; cursor:pointer; }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:92%; max-height:90%; border-radius:8px; box-shadow:0 4px 30px rgba(0,0,0,0.5); }
+
+  /* 計画図ギャラリー */
+  .map-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .map-gallery-item { border-radius:8px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.08); cursor:pointer; transition:transform 0.2s; background:#fff; }
+  .map-gallery-item:hover { transform:translateY(-3px); box-shadow:0 4px 16px rgba(0,0,0,0.15); }
+  .map-gallery-item img { width:100%; height:140px; object-fit:cover; }
+  .map-gallery-item .caption { padding:0.5rem 0.7rem; font-size:0.8rem; color:var(--text-sub); }
+
+  /* テーブル */
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th { background: var(--primary); color: white; padding: 0.6rem 0.8rem; text-align: left; font-size: 0.85rem; }
+  td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); }
+  tr:hover { background: #f1f8e9; }
+  td a { color: var(--primary); }
+
+  /* 注意書き */
+  .note {
+    background: #fff8e1; border-left: 4px solid #ffc107; padding: 1rem 1.2rem; margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0; font-size: 0.88rem;
+  }
+
+  /* データファイル */
+  .data-files {
+    background: #f1f8e9; border-radius: 10px; padding: 1.5rem; margin: 2rem 0;
+  }
+  .data-files h3 { color: var(--primary); margin-bottom: 0.8rem; font-size: 1rem; }
+  .file-list { list-style: none; }
+  .file-list li {
+    padding: 0.5rem 0; border-bottom: 1px solid #c8e6c9;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .file-list li:last-child { border: none; }
+  .file-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 0.75rem; font-weight: bold; min-width: 65px; text-align: center;
+  }
+  .badge-geojson { background: #4CAF50; color: white; }
+  .badge-czml { background: #2196F3; color: white; }
+  .badge-html { background: #FF9800; color: white; }
+
+  /* フッター */
+  footer {
+    text-align: center; padding: 2rem; color: #888; font-size: 0.78rem;
+    border-top: 1px solid var(--border); margin-top: 2rem;
+  }
+
+  /* 印刷対応 */
+  @media print {
+    header { background: #333 !important; -webkit-print-color-adjust: exact; }
+    .card, .region-card, .district-card, .theme-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>狭山市まちづくり総合情報マップ</h1>
+  <p class="subtitle">第2次狭山市都市計画マスタープラン・地区計画・主要開発事業</p>
+  <p class="subtitle">torinome Base 配信用データ 補足資料</p>
+  <p class="meta">作成日: 2026年3月6日（最終更新: 3月10日） ｜ 情報ソース: 狭山市公式ウェブサイト・公開資料</p>
+</header>
+
+<div class="container">
+
+  <!-- 目次 -->
+  <nav class="toc">
+    <h3>目次</h3>
+    <ol>
+      <li><a href="#overview">マスタープラン概要 ― 市の概況と課題</a></li>
+      <li><a href="#themes">取り組みテーマ ― 将来都市像と基本方針</a></li>
+      <li><a href="#regions">地域別構想 ― 6地域のまちづくり方針</a></li>
+      <li><a href="#projects">主要まちづくり事業 ― 具体的取り組み</a></li>
+      <li><a href="#districts">地区計画 ― 8地区の概要・課題・内容</a></li>
+      <li><a href="#links">関係機関・事業者リンク集</a></li>
+      <li><a href="#data">配信データファイル・参考資料</a></li>
+      <li><a href="#gallery">計画図ギャラリー</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================================================ -->
+  <!-- 1. マスタープラン概要 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="overview">1. マスタープラン概要 ― 市の概況と課題</h2>
+
+  <p style="margin-bottom:1rem; font-size:0.93rem;">
+    第2次狭山市都市計画マスタープランは、都市計画法第18条の2に基づき市の都市計画に関する基本方針を定めたもので、上位計画である第4次狭山市総合計画を踏まえ策定されています。
+    <span class="links" style="display:inline;">
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/toshokeikaku/index.html" target="_blank">公式マスタープランページ</a>
+    </span>
+  </p>
+
+  <h3 class="section-subtitle">市の概況</h3>
+
+  <div class="overview-grid">
+    <div class="overview-item">
+      <div class="label">位置</div>
+      <div class="value" style="font-size:1rem;">埼玉県南西部</div>
+      <div class="unit">都心から約35km圏</div>
+    </div>
+    <div class="overview-item">
+      <div class="label">面積</div>
+      <div class="value">48.99<span class="unit">km²</span></div>
+    </div>
+    <div class="overview-item">
+      <div class="label">人口</div>
+      <div class="value">約14.9<span class="unit">万人</span></div>
+      <div class="unit">148,872人</div>
+    </div>
+    <div class="overview-item">
+      <div class="label">鉄道</div>
+      <div class="value" style="font-size:1rem;">西武新宿線</div>
+      <div class="unit">4駅（狭山市・入曽・新狭山・稲荷山公園）</div>
+    </div>
+    <div class="overview-item">
+      <div class="label">道路</div>
+      <div class="value" style="font-size:1rem;">圏央道</div>
+      <div class="unit">狭山日高IC</div>
+    </div>
+    <div class="overview-item">
+      <div class="label">産業</div>
+      <div class="value" style="font-size:0.95rem;">製造品出荷額</div>
+      <div class="unit">県内トップクラス</div>
+    </div>
+    <div class="overview-item">
+      <div class="label">自然</div>
+      <div class="value" style="font-size:1rem;">入間川</div>
+      <div class="unit">一級河川・水辺空間</div>
+    </div>
+    <div class="overview-item">
+      <div class="label">特産・文化</div>
+      <div class="value" style="font-size:1rem;">狭山茶</div>
+      <div class="unit">入間川七夕まつり・さやま大茶会</div>
+    </div>
+  </div>
+
+  <h3 class="section-subtitle">マスタープランが掲げる主要課題</h3>
+
+  <div class="issue-list">
+    <div class="issue-item">
+      <div class="issue-title">人口減少・少子高齢化</div>
+      急速に進む人口構造の変化への対応。生産年齢人口の減少による地域活力の低下が懸念される。
+    </div>
+    <div class="issue-item">
+      <div class="issue-title">安全・安心の確保</div>
+      東日本大震災を契機とした防災意識の高まり。災害に強い都市基盤の整備が求められている。
+    </div>
+    <div class="issue-item">
+      <div class="issue-title">インフラの老朽化</div>
+      高度成長期に整備された都市基盤施設の更新時期が到来。効率的な維持管理・更新が課題。
+    </div>
+    <div class="issue-item">
+      <div class="issue-title">社会経済環境の変化</div>
+      グローバル化・情報化の進展による産業構造の変化。新たな産業基盤の強化が必要。
+    </div>
+    <div class="issue-item">
+      <div class="issue-title">交通ネットワークの充実</div>
+      市内の公共交通や道路ネットワークの体系的整備。高齢化社会に対応した交通体系の構築。
+    </div>
+    <div class="issue-item">
+      <div class="issue-title">緑地・環境の保全</div>
+      武蔵野の面影を残す自然環境や農地の保全。開発と自然環境の共存のバランス。
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 2. 取り組みテーマ -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="themes">2. 取り組みテーマ ― 将来都市像と基本方針</h2>
+
+  <div class="card" style="border-left-color: var(--primary); margin-bottom: 1.5rem; text-align: center; padding: 2rem;">
+    <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 0.3rem;">将来都市像</p>
+    <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 0.5rem; letter-spacing: 0.1em;">緑と健康で豊かな文化都市</h3>
+    <p style="font-size: 0.88rem; color: var(--text-sub);">
+      第4次狭山市総合計画に基づく将来像<br>
+      SDGsの「誰一人取り残さない」包摂的な社会づくりの理念に通ずるまちづくり
+    </p>
+  </div>
+
+  <h3 class="section-subtitle">全体構想 ― まちづくりの基本方針</h3>
+
+  <div class="theme-grid">
+    <div class="theme-card" data-num="1">
+      <h4>土地利用方針</h4>
+      <p>狭山市駅周辺での商業・業務・文化・住宅機能の充実。入間川流域における土地利用転換による新たな都市核の形成。圏央道IC周辺での産業基盤の拡大。緑地保全を優先とした共存的土地利用の推進。</p>
+    </div>
+    <div class="theme-card" data-num="2">
+      <h4>交通ネットワーク方針</h4>
+      <p>広域圏と連携する主要幹線道路・幹線道路の整備推進。市内地域を結ぶ地域幹線道路の体系的整備。鉄道・バスなど公共交通の充実強化。高齢社会に対応した安全な生活道路の整備改善。</p>
+    </div>
+    <div class="theme-card" data-num="3">
+      <h4>緑・水・景観方針</h4>
+      <p>智光山公園（53.8ha）など既存緑地の保全と活用。狭山・境緑道（全長10.5km）による広域的な緑のネットワーク形成。入間川流域の水辺空間の活用。茶畑の広がる武蔵野の景観保全。</p>
+    </div>
+    <div class="theme-card" data-num="4">
+      <h4>防災・安全方針</h4>
+      <p>災害に強い都市基盤の整備。既存インフラの計画的な維持管理・更新。避難路・避難場所の確保と周知。地域コミュニティの防災力向上。</p>
+    </div>
+    <div class="theme-card" data-num="5">
+      <h4>産業振興方針</h4>
+      <p>狭山工業団地の機能強化と拡張。圏央道IC周辺への企業誘致の推進。農業振興と農地の適切な保全。地域商業の活性化支援。</p>
+    </div>
+    <div class="theme-card" data-num="6">
+      <h4>市民協働のまちづくり</h4>
+      <p>地域住民・事業者・行政の協働によるまちづくりの推進。地区計画制度の活用による地区レベルの環境整備。市民参加の仕組みづくりと情報共有の促進。</p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 3. 地域別構想 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="regions">3. 地域別構想 ― 6地域のまちづくり方針</h2>
+
+  <p style="margin-bottom:1rem; font-size:0.93rem;">
+    マスタープランでは市域を6つの地域に区分し、それぞれの地域特性に応じたまちづくり方針を定めています。以下のカラーはtorinome Base上のGeoJSON表示色と対応しています。
+  </p>
+
+  <div class="region-grid">
+    <div class="region-card">
+      <div class="color-bar" style="background:#E53935;"></div>
+      <h4>入間川地域</h4>
+      <p>狭山市駅を核とした商業・業務・行政の中心地域。スカイテラス再開発が完成し、市の玄関口としての機能が充実。入間川河川敷や智光山公園などの自然資源も豊富で、七夕まつりの開催地でもある。</p>
+      <div class="policy"><strong>方針:</strong> にぎわいと交流のまちづくり ― 中心市街地の活性化と入間川の水辺空間を活用した魅力あるまちの形成</div>
+    </div>
+    <div class="region-card">
+      <div class="color-bar" style="background:#00ACC1;"></div>
+      <h4>入曽地域</h4>
+      <p>入曽駅周辺整備事業が進行中で、大規模なまちの変革期にある地域。2025年に新駅舎・東西自由通路が供用開始、複合商業施設「そよら入曽駅前」もオープン。東口土地区画整理事業も進行中。</p>
+      <div class="policy"><strong>方針:</strong> 駅周辺の整備と生活利便性の向上 ― 東西一体的な駅前拠点の形成と住環境の充実</div>
+    </div>
+    <div class="region-card">
+      <div class="color-bar" style="background:#43A047;"></div>
+      <h4>堀兼地域</h4>
+      <p>市東部の住宅地域。狭山茶の茶畑が広がる田園的景観が特徴的で、武蔵野の面影を色濃く残す。堀兼・上赤坂公園など緑の拠点がある。</p>
+      <div class="policy"><strong>方針:</strong> 緑豊かな住環境の保全と農業振興 ― 狭山茶の景観を守りながら良好な住宅地を維持</div>
+    </div>
+    <div class="region-card">
+      <div class="color-bar" style="background:#8BC34A;"></div>
+      <h4>奥富地域</h4>
+      <p>市西部、入間川沿いの自然豊かな地域。農地と住宅が調和した落ち着いた住環境が特徴。入間川の水辺景観を身近に感じられる。</p>
+      <div class="policy"><strong>方針:</strong> 自然と共生する住環境の保全 ― 河川・農地との共存を基本とした住まいの環境づくり</div>
+    </div>
+    <div class="region-card">
+      <div class="color-bar" style="background:#FFB300;"></div>
+      <h4>柏原地域</h4>
+      <p>市北部。狭山工業団地、圏央道狭山日高IC周辺の産業エリアを含む。新狭山駅周辺は住宅・商業の複合地域。8つの地区計画のうち6つがこの地域に集中しており、計画的なまちづくりが最も進む。</p>
+      <div class="policy"><strong>方針:</strong> 産業基盤の強化と住環境の両立 ― 工業団地の拡張と周辺住環境の調和を推進</div>
+    </div>
+    <div class="region-card">
+      <div class="color-bar" style="background:#26A69A;"></div>
+      <h4>水富地域</h4>
+      <p>市最西部。入間川と飯能市に隣接する自然環境が豊かな地域。河川敷の広大な緑地帯が広がる。</p>
+      <div class="policy"><strong>方針:</strong> 自然環境の保全と居住環境の維持 ― 入間川上流域の自然を守りながら安心できる住まいを</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 4. 主要まちづくり事業 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="projects">4. 主要まちづくり事業 ― 具体的取り組み</h2>
+
+  <div class="card" style="border-left-color:#E53935;">
+    <span class="badge badge-active">進行中（一部供用開始）</span>
+    <h3>入曽駅周辺整備事業</h3>
+    <p>西武新宿線入曽駅の橋上駅舎化・東西自由通路（70m）整備、入間小学校跡地への複合商業施設「そよら入曽駅前」誘致、東口土地区画整理事業（約1.9ha）など、入曽駅周辺の総合的なまちづくり事業。</p>
+    <p><strong>完成要素:</strong> 橋上駅舎（2025年3月29日供用開始）、東西自由通路、そよら入曽駅前（2025年3月21日開業・イオンリテール運営、敷地10,255㎡）、東口駅前広場（約3,000㎡）、西口駅前広場</p>
+    <div class="note" style="margin-top:0.7rem;">
+      <strong>パース図・完成イメージ:</strong> 狭山市公式サイトに完成イメージQ&Aや工事経過写真が掲載されています。
+    </div>
+    <div class="links">
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/index.html" target="_blank">狭山市公式（入曽駅周辺整備）</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/kyouyoukaisi.html" target="_blank">供用開始のお知らせ</a>
+      <a href="https://www.seiburailway.jp/newsroom/news/20250307_iriso/" target="_blank">西武鉄道プレスリリース</a>
+      <a href="https://www.aeonretail.jp/pdf/250214R_1.pdf" target="_blank">イオンリテール（そよら）</a>
+      <a href="https://irisomachi.com/" target="_blank">入曽まちづくりの会</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/QA4.html" target="_blank">完成イメージQ&A</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/iriso_koujisintyoku.html" target="_blank">工事経過写真</a>
+    </div>
+  </div>
+
+  <div class="card" style="border-left-color:#1565C0;">
+    <span class="badge badge-complete">完成（2010年まち開き）</span>
+    <h3>狭山市駅西口地区整備事業（スカイテラス）</h3>
+    <p>狭山市駅西口駅前約2.9haの地区で、市街地再開発事業・新都市機能ゾーン整備事業・橋上駅舎整備事業の3事業を一体的に推進。グッドデザイン賞・都市景観大賞優秀賞を受賞。</p>
+    <p><strong>主な施設:</strong> スカイテラス（商業・住宅複合）、橋上駅舎・東西自由通路、駅前広場、市民広場、公益施設</p>
+    <div class="links">
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/sayamashieki-syuhen/nisigutisyuuhenn.html" target="_blank">狭山市公式（西口地区整備）</a>
+      <a href="https://www.ur-net.go.jp/produce/case/case006.html" target="_blank">UR都市機構</a>
+      <a href="https://www.tokyu-sekkei.co.jp/project/751/" target="_blank">東急設計コンサルタント</a>
+    </div>
+  </div>
+
+  <div class="card" style="border-left-color:#EF6C00;">
+    <span class="badge badge-active">進行中</span>
+    <h3>圏央道IC周辺産業基盤整備（狭山工業団地拡張）</h3>
+    <p>圏央道狭山日高IC近接の立地を活かし、狭山工業団地を東西に拡張。上広瀬西久保地区（11.3ha）と柏原鳥之上地区（8.2ha）の計19.5haを埼玉県が「田園都市産業ゾーン」に選定。田園環境に調和した良好な産業地を創出。</p>
+    <p><strong>進出決定企業:</strong> 上広瀬西久保地区 → 東急不動産・セントラルフーズ ／ 柏原鳥之上地区 → 三共ラヂエーター</p>
+    <div class="links">
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/index.html" target="_blank">狭山市公式（圏央道IC周辺）</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/shinsyutukigyou.html" target="_blank">進出企業情報</a>
+      <a href="https://sym-kogyodanchi.net/" target="_blank">狭山工業団地工業会</a>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 5. 地区計画 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="districts">5. 地区計画 ― 8地区の概要・課題・内容</h2>
+
+  <p style="margin-bottom:1rem; font-size:0.93rem;">
+    狭山市では現在8つの地区計画を定めています。地区計画は、地区の課題や特長を踏まえ、地元住民と市が協力しながら、地区の将来像実現に向けてまちづくりを進める都市計画制度です。住居系5地区、産業系3地区に大別されます。
+    各地区の計画書・計画図PDFを入手済みで、GeoJSONポリゴンの作成作業を順次進めています。
+    <span class="links" style="display:inline;">
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">狭山市の地区計画一覧（公式）</a>
+    </span>
+  </p>
+
+  <div class="note">
+    <strong>GeoJSON作成ステータス:</strong> 各地区計画のPDF（計画書・計画図）から、A/B地区等のサブエリアを含む詳細ポリゴンを作成中です。
+    現時点では04_06_柏原北地区のみポリゴン座標の精度調整中（PDF付図との照合作業）。他の地区は今後順次対応予定です。
+  </div>
+
+  <h3 class="section-subtitle">住居系地区計画（5地区）</h3>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-residential">住居系</span>
+      <span class="badge" style="background:#e3f2fd; color:#1565c0;">GeoJSON: ポイントのみ</span>
+      <h4>下川原地区地区計画</h4>
+      <div class="district-meta">入間川地域 ｜ 下川原地区 ｜ 04_01</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>入間川沿いの良好な住環境の形成を目指す。水辺景観の保全と調和した住宅地の維持を図る。</dd>
+        <dt>主な規制内容</dt>
+        <dd>建築物の用途制限、高さ制限、敷地面積の最低限度、壁面後退などを規定し、良好な住環境を誘導。</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_01_下川原地区_計画図.jpg" alt="下川原地区 計画図" loading="lazy"></div>
+  </div>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-residential">住居系</span>
+      <span class="badge" style="background:#e3f2fd; color:#1565c0;">GeoJSON: ポイントのみ</span>
+      <h4>柏原農住組合地区地区計画</h4>
+      <div class="district-meta">柏原地域 ｜ 柏原地区 ｜ 04_02</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>農住組合による土地区画整理と連携し、農業と住環境が調和した地域の形成を図る。</dd>
+        <dt>主な規制内容</dt>
+        <dd>農住組合地区としての用途制限により農業施設と住宅の調和を確保。建築物の用途・形態に関する制限を規定。</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_02_柏原農住組合地区_計画図.jpg" alt="柏原農住組合地区 計画図" loading="lazy"></div>
+  </div>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-residential">住居系</span>
+      <span class="badge" style="background:#e3f2fd; color:#1565c0;">GeoJSON: ポイントのみ</span>
+      <h4>柏原ニュータウン地区地区計画</h4>
+      <div class="district-meta">柏原地域 ｜ 柏原地区 ｜ 04_03</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>「みんなで守ろう住環境」をスローガンに、良好な住環境の保全とコミュニティ形成を推進。住民主体のまちづくりの先進事例。</dd>
+        <dt>背景・課題</dt>
+        <dd>住民がNPOを立ち上げ、コミュニティカフェ「ゆうあい」を拠点とした住民の支え合い活動を展開。高齢化に伴う住環境の維持が課題。</dd>
+        <dt>主な規制内容</dt>
+        <dd>A-1・A-2地区、B・C・D地区に細分化し、地区特性に応じた用途制限を設定。容積率・敷地面積・高さ・壁面後退に関する制限を規定。</dd>
+        <dt>PDF原本</dt>
+        <dd>kashiwabaranyukeikakusyo.pdf（計画書） ※計画図は未入手</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_03_柏崎ニュータウン地区_計画図.jpg" alt="柏原ニュータウン地区 計画図" loading="lazy"></div>
+  </div>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-residential">住居系</span>
+      <span class="badge" style="background:#e3f2fd; color:#1565c0;">GeoJSON: ポイントのみ</span>
+      <h4>柏原新田地区地区計画</h4>
+      <div class="district-meta">柏原地域 ｜ 柏原新田地区 ｜ 04_04</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>適切な土地利用と良好な住環境の形成を実現。計画的な開発誘導により住宅地としての質を確保する。</dd>
+        <dt>主な規制内容</dt>
+        <dd>建築物の用途制限、敷地面積の最低限度、高さ制限、容積率の制限を規定。外構・景観に関する基準も設定。</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_04_柏原新田地区_方針付図.jpg" alt="柏原新田地区 方針付図" loading="lazy"></div>
+  </div>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-residential">住居系</span>
+      <span class="badge" style="background:#e3f2fd; color:#1565c0;">GeoJSON: ポイントのみ</span>
+      <h4>フラワーヒル地区地区計画</h4>
+      <div class="district-meta">柏原地域 ｜ フラワーヒル地区 ｜ 04_05</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>緑豊かな良好な住環境の形成と維持・保全。住民主体のまちづくりの先進事例。</dd>
+        <dt>主な規制内容</dt>
+        <dd>住宅用途の制限、敷地面積の最低限度、建築物の高さ制限、容積率等の規制。街並み形成と景観整備の基準を設定。</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_05_フラワーヒル地区_計画図.jpg" alt="フラワーヒル地区 計画図" loading="lazy"></div>
+  </div>
+
+  <h3 class="section-subtitle">産業系地区計画（3地区）</h3>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-industrial">産業系</span>
+      <span class="badge" style="background:#fff3e0; color:#e65100;">GeoJSON: A/Bポリゴン作成中</span>
+      <h4>柏原北地区地区計画</h4>
+      <div class="district-meta">柏原地域 ｜ 狭山工業団地北側 ｜ 04_06 ｜ 面積約6.5ha</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>狭山工業団地北側における工業・物流系の適切な土地利用を確保。A地区（大規模工業・流通地区）とB地区（小規模工業・流通地区）に区分。</dd>
+        <dt>主な規制内容（A地区）</dt>
+        <dd>建ぺい率50%、敷地面積最低10,000m2、壁面後退（隣地）5m・（道路）12m/5m、緑化率20%</dd>
+        <dt>主な規制内容（B地区）</dt>
+        <dd>建ぺい率制限なし、敷地面積最低500m2、壁面後退1m、緑化率制限なし</dd>
+        <dt>作業状況</dt>
+        <dd>PDF付図からA/Bポリゴンの座標を特定中。</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_06_柏原北地区_方針付図.jpg" alt="柏原北地区 方針付図" loading="lazy"></div>
+  </div>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-industrial">産業系</span>
+      <span class="badge" style="background:#e3f2fd; color:#1565c0;">GeoJSON: ポイントのみ</span>
+      <h4>柏原鳥之上地区地区計画</h4>
+      <div class="district-meta">柏原地域 ｜ 圏央道IC周辺（8.2ha） ｜ 04_07</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>狭山工業団地拡張の一環として、埼玉県「田園都市産業ゾーン基本方針」に基づく田園環境に調和した良好な産業地の創出。</dd>
+        <dt>背景・課題</dt>
+        <dd>圏央道狭山日高IC近接の好立地を活かした新たな産業拠点の形成。三共ラヂエーター株式会社の進出が決定。農地からの転換にあたり田園環境との調和が求められる。</dd>
+        <dt>主な規制内容</dt>
+        <dd>工業・産業用途への利用制限、敷地面積の最低限度、建築物の高さ制限。外構等の景観規制により田園環境への配慮を担保。</dd>
+        <dt>PDF原本</dt>
+        <dd>torinouehoushin.pdf（計画書）、torinouekeikakuzu.pdf（計画図）</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/shinsyutukigyou.html" target="_blank">進出企業情報</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_07_柏原鳥之上地区_方針付図.jpg" alt="柏原鳥之上地区 方針付図" loading="lazy"></div>
+  </div>
+
+  <div class="district-card">
+    <div class="district-text">
+      <span class="badge badge-industrial">産業系</span>
+      <span class="badge" style="background:#e3f2fd; color:#1565c0;">GeoJSON: ポイントのみ</span>
+      <h4>上広瀬西久保地区地区計画</h4>
+      <div class="district-meta">柏原地域 ｜ 圏央道IC周辺（11.3ha） ｜ 04_08</div>
+      <dl class="district-body">
+        <dt>概要・目標</dt>
+        <dd>狭山工業団地拡張地区として、「田園都市産業ゾーン基本方針」に基づく田園環境に調和した良好な産業地の創出。</dd>
+        <dt>背景・課題</dt>
+        <dd>圏央道狭山日高IC至近（約600m）の好立地を活用。東急不動産株式会社・セントラルフーズの進出が決定。大規模な農地転換に伴う環境配慮が求められる。</dd>
+        <dt>主な規制内容</dt>
+        <dd>産業用途の制限、敷地面積の最低限度、建築物の高さ制限。景観に配慮した外構の規定により田園環境との調和を確保。</dd>
+        <dt>PDF原本</dt>
+        <dd>nishikubohoushin.pdf（計画書）、nishikubokeikakuzu.pdf（計画図）</dd>
+      </dl>
+      <div class="links">
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/361000211.html" target="_blank">地区計画詳細（公式）</a>
+        <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/shinsyutukigyou.html" target="_blank">進出企業情報</a>
+      </div>
+    </div>
+    <div class="district-thumb" onclick="openLightbox(this)"><img src="images/thumb/04_08_上広瀬西久保地区_方針付図.jpg" alt="上広瀬西久保地区 方針付図" loading="lazy"></div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 6. 関係機関・事業者リンク集 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="links">6. 関係機関・事業者リンク集</h2>
+
+  <table>
+    <tr><th>組織・事業者</th><th>関連事業</th><th>URL</th></tr>
+    <tr>
+      <td>狭山市役所 都市計画課</td>
+      <td>都市計画マスタープラン全般</td>
+      <td><a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/" target="_blank">都市計画ページ</a></td>
+    </tr>
+    <tr>
+      <td>西武鉄道</td>
+      <td>入曽駅新駅舎・東西自由通路</td>
+      <td><a href="https://www.seiburailway.jp/newsroom/news/20250307_iriso/" target="_blank">プレスリリース</a></td>
+    </tr>
+    <tr>
+      <td>イオンリテール</td>
+      <td>そよら入曽駅前</td>
+      <td><a href="https://www.aeonretail.jp/pdf/250214R_1.pdf" target="_blank">開業プレスリリース</a></td>
+    </tr>
+    <tr>
+      <td>入曽まちづくりの会</td>
+      <td>入曽駅周辺整備の市民活動</td>
+      <td><a href="https://irisomachi.com/" target="_blank">公式サイト</a></td>
+    </tr>
+    <tr>
+      <td>UR都市機構</td>
+      <td>狭山市駅西口スカイテラス</td>
+      <td><a href="https://www.ur-net.go.jp/produce/case/case006.html" target="_blank">事例紹介</a></td>
+    </tr>
+    <tr>
+      <td>東急設計コンサルタント</td>
+      <td>狭山市駅西口再開発設計</td>
+      <td><a href="https://www.tokyu-sekkei.co.jp/project/751/" target="_blank">プロジェクト</a></td>
+    </tr>
+    <tr>
+      <td>狭山工業団地工業会</td>
+      <td>狭山工業団地運営</td>
+      <td><a href="https://sym-kogyodanchi.net/" target="_blank">公式サイト</a></td>
+    </tr>
+    <tr>
+      <td>狭山市産業労働センター</td>
+      <td>市内企業支援</td>
+      <td><a href="https://www.sayama-sanrou.jp/company/" target="_blank">企業情報</a></td>
+    </tr>
+    <tr>
+      <td>埼玉県都市計画課</td>
+      <td>狭山都市計画区域の変更</td>
+      <td><a href="https://www.pref.saitama.lg.jp/a1102/toshikeikakunosintyoku/sayama-seikaiho-kuikikubun.html" target="_blank">都市計画の変更</a></td>
+    </tr>
+    <tr>
+      <td>東急不動産</td>
+      <td>上広瀬西久保地区 進出企業</td>
+      <td><a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/shinsyutukigyou.html" target="_blank">進出企業情報（市公式）</a></td>
+    </tr>
+    <tr>
+      <td>三共ラヂエーター</td>
+      <td>柏原鳥之上地区 進出企業</td>
+      <td><a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/kenodo-interchange/shinsyutukigyou.html" target="_blank">進出企業情報（市公式）</a></td>
+    </tr>
+  </table>
+
+  <!-- ============================================================ -->
+  <!-- 7. 配信データファイル・参考資料 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="data">7. 配信データファイル・参考資料</h2>
+
+  <div class="data-files">
+    <h3>torinome Base 配信データファイル ― data/ フォルダ</h3>
+    <p style="font-size:0.88rem; margin-bottom:1rem; color:var(--text-sub);">
+      データは番号付きのカテゴリ別に整理されています。各GeoJSONファイルは個別にtorinome Baseにアップロード可能です。
+    </p>
+
+    <h4 style="font-size:0.92rem; color:var(--primary); margin:1rem 0 0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem;">00 基盤情報</h4>
+    <ul class="file-list">
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>00_基盤情報.geojson</strong> ― 駅・IC等の基盤ポイント</div></li>
+      <li><span class="file-badge badge-czml">CZML</span><div><strong>00_基盤情報_ラベル.czml</strong> ― 3Dラベル表示用</div></li>
+    </ul>
+
+    <h4 style="font-size:0.92rem; color:var(--primary); margin:1rem 0 0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem;">01 現況分析（7レイヤー）</h4>
+    <ul class="file-list">
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>01_01_防災リスク_浸水想定.geojson</strong> ― 浸水想定区域</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>01_02_防災リスク_避難所.geojson</strong> ― 避難所ポイント</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>01_03_交通アクセス_徒歩圏.geojson</strong> ― 駅徒歩圏ポリゴン</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>01_04_交通アクセス_バス路線.geojson</strong> ― バス路線</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>01_05_緑地農地の現況.geojson</strong> ― 緑地・農地分布</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>01_06_産業経済の現況.geojson</strong> ― 産業施設・工業団地</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>01_07_公共施設の現況.geojson</strong> ― 公共施設ポイント</div></li>
+    </ul>
+
+    <h4 style="font-size:0.92rem; color:var(--primary); margin:1rem 0 0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem;">02 全体構想・方針（6レイヤー）</h4>
+    <ul class="file-list">
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>02_01_土地利用方針.geojson</strong> ― 土地利用方針ゾーン</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>02_02_交通ネットワーク方針.geojson</strong> ― 交通ネットワーク</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>02_03_緑水景観方針.geojson</strong> ― 緑・水・景観方針</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>02_04_防災安全方針.geojson</strong> ― 防災・安全方針</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>02_05_産業振興方針.geojson</strong> ― 産業振興方針</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>02_06_市民協働.geojson</strong> ― 市民協働のまちづくり</div></li>
+    </ul>
+
+    <h4 style="font-size:0.92rem; color:var(--primary); margin:1rem 0 0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem;">03 地域別構想（7レイヤー）</h4>
+    <ul class="file-list">
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>03_00_6地域_全体.geojson</strong> ― 6地域の区分ポリゴン一括</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>03_01〜03_06</strong> ― 入間川・入曽・堀兼・奥富・柏原・水富 各地域の個別ファイル</div></li>
+    </ul>
+
+    <h4 style="font-size:0.92rem; color:var(--primary); margin:1rem 0 0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem;">04 地区計画（9レイヤー）</h4>
+    <ul class="file-list">
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>04_00_8地区_全体.geojson</strong> ― 8地区のポイント一括</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>04_01〜04_05</strong> ― 住居系5地区（下川原・柏原農住・柏原NT・柏原新田・フラワーヒル）</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>04_06_柏原北地区.geojson</strong> ― A/Bサブエリアのポリゴン＋詳細プロパティ（座標精度調整中）</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>04_07〜04_08</strong> ― 産業系2地区（柏原鳥之上・上広瀬西久保）</div></li>
+    </ul>
+
+    <h4 style="font-size:0.92rem; color:var(--primary); margin:1rem 0 0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem;">05 主要まちづくり事業（7レイヤー）</h4>
+    <ul class="file-list">
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>05_01_入曽駅周辺整備.geojson</strong> + <span class="file-badge badge-czml" style="font-size:0.7rem;">CZML</span> 3D版</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>05_02_スカイテラス.geojson</strong> + <span class="file-badge badge-czml" style="font-size:0.7rem;">CZML</span> 3D版</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>05_03_圏央道IC周辺産業基盤.geojson</strong> + <span class="file-badge badge-czml" style="font-size:0.7rem;">CZML</span> 3D版</div></li>
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>05_04_入曽東口区画整理.geojson</strong></div></li>
+    </ul>
+
+    <h4 style="font-size:0.92rem; color:var(--primary); margin:1rem 0 0.5rem; border-bottom:1px solid var(--border); padding-bottom:0.3rem;">ルート直下（旧ファイル）</h4>
+    <ul class="file-list">
+      <li><span class="file-badge badge-geojson">GeoJSON</span><div><strong>sayama_master_plan.geojson</strong> ― 初期統合ファイル（参考用）</div></li>
+      <li><span class="file-badge badge-czml">CZML</span><div><strong>sayama_3d.czml</strong> ― 初期3Dファイル（参考用）</div></li>
+      <li><span class="file-badge badge-html">HTML</span><div><strong>index.html</strong> ― 本ファイル</div></li>
+    </ul>
+  </div>
+
+  <div class="data-files" style="background:#fff8e1;">
+    <h3>PDF原本 ― pdf/ フォルダ</h3>
+    <p style="font-size:0.88rem; margin-bottom:0.8rem; color:var(--text-sub);">
+      狭山市公式サイトからダウンロードした地区計画の計画書・計画図PDF。GeoJSONポリゴン作成の原本資料。
+    </p>
+    <table style="font-size:0.85rem;">
+      <tr><th>地区</th><th>計画書</th><th>計画図</th></tr>
+      <tr><td>下川原</td><td>shimogawarahousin.pdf</td><td>simogawaramap.pdf</td></tr>
+      <tr><td>柏原農住組合</td><td>noujuuhoushin.pdf</td><td>noujyumap.pdf</td></tr>
+      <tr><td>柏原ニュータウン</td><td>kashiwabaranyukeikakusyo.pdf</td><td>（未入手）</td></tr>
+      <tr><td>柏原新田</td><td>kasiwabara.sinden.pdf</td><td>kasiwabara.sinden_zu.pdf</td></tr>
+      <tr><td>フラワーヒル</td><td>keikakusyo.flower.pdf</td><td>keikakuzu.flower.pdf</td></tr>
+      <tr><td>柏原北</td><td>kashiwabarakeikakusyo.pdf</td><td>kasiwabarakeikakuzu.pdf</td></tr>
+      <tr><td>柏原鳥之上</td><td>torinouehoushin.pdf</td><td>torinouekeikakuzu.pdf</td></tr>
+      <tr><td>上広瀬西久保</td><td>nishikubohoushin.pdf</td><td>nishikubokeikakuzu.pdf</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>都市計画図・用途地域</h3>
+    <div class="links">
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/toshikeikakuzu/index.html" target="_blank">狭山都市計画図（地区別PDF）</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/tosikeikakuzu.html" target="_blank">狭山市都市計画図（全体）</a>
+      <a href="https://cityzone.mapexpert.net/ZoneMap?L=11215&N=%E7%8B%AD%E5%B1%B1%E5%B8%82" target="_blank">用途地域マップ（外部）</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/26100020110706124807.html" target="_blank">都市計画 資料編</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/gyouseikeiei/sayamachimap.html" target="_blank">さやまちマップ（公開型GIS）</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>パース図・完成イメージの入手先</h3>
+    <p>以下のページに完成イメージやパース図、工事進捗写真が掲載されています。torinome Baseに画像として配置する際は出典を明記の上ご利用ください。</p>
+    <div class="links">
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/QA4.html" target="_blank">入曽駅周辺 完成イメージQ&A</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/iriso_koujisintyoku.html" target="_blank">入曽駅 新駅舎工事経過写真</a>
+      <a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/irumasyo_shintyoku.html" target="_blank">そよら進捗状況</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>座標データについて:</strong> 地域区分ポリゴンの座標は公開情報をもとに作成した概略値です。正確な行政区域境界は<a href="https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/toshikeikakuzu/index.html" target="_blank">狭山市都市計画図</a>をご参照ください。
+  </div>
+
+  <div class="note">
+    <strong>torinome Baseへの配置手順:</strong><br>
+    1. data/ フォルダ内の各GeoJSONファイルを、カテゴリごとにデータソースとしてアップロード（表示切替用にレイヤー分け推奨）<br>
+    2. data/ フォルダ内の各CZMLファイルを、CZMLデータソースとしてアップロード（3Dビュー用）<br>
+    3. パース図等のJPG画像 → 狭山市公式サイトからダウンロードし、画像アセットとしてアップロード<br>
+    4. 本HTMLファイル → 情報閲覧用の補足ドキュメントとして活用<br>
+    <br>
+    <strong>プロジェクトID:</strong> 7e50ba00-99e2-47b9-bbab-8879df54a0df
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 計画図ギャラリー -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="gallery">8. 計画図ギャラリー</h2>
+  <p style="margin-bottom:1rem; font-size:0.93rem;">
+    各地区計画のPDF原本から抽出した計画図・方針付図の一覧です。クリックで拡大表示できます。torinome Baseでは地表にオーバーレイとして配置し、現況地図との比較に使用します。
+  </p>
+
+  <div class="map-gallery">
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_01_下川原地区_計画図.jpg" alt="下川原地区 計画図" loading="lazy">
+      <div class="caption">04_01 下川原地区 計画図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_02_柏原農住組合地区_計画図.jpg" alt="柏原農住組合地区 計画図" loading="lazy">
+      <div class="caption">04_02 柏原農住組合地区 計画図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_03_柏崎ニュータウン地区_計画図.jpg" alt="柏原ニュータウン地区 計画図" loading="lazy">
+      <div class="caption">04_03 柏原ニュータウン地区 計画図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_04_柏原新田地区_方針付図.jpg" alt="柏原新田地区 方針付図" loading="lazy">
+      <div class="caption">04_04 柏原新田地区 方針付図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_04_柏原新田地区_整備計画図1.jpg" alt="柏原新田地区 整備計画図1" loading="lazy">
+      <div class="caption">04_04 柏原新田地区 整備計画図1</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_04_柏原新田地区_整備計画図2.jpg" alt="柏原新田地区 整備計画図2" loading="lazy">
+      <div class="caption">04_04 柏原新田地区 整備計画図2</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_05_フラワーヒル地区_計画図.jpg" alt="フラワーヒル地区 計画図" loading="lazy">
+      <div class="caption">04_05 フラワーヒル地区 計画図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_06_柏原北地区_方針付図.jpg" alt="柏原北地区 方針付図" loading="lazy">
+      <div class="caption">04_06 柏原北地区 方針付図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_06_柏原北地区_整備計画図.jpg" alt="柏原北地区 整備計画図" loading="lazy">
+      <div class="caption">04_06 柏原北地区 整備計画図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_07_柏原鳥之上地区_方針付図.jpg" alt="柏原鳥之上地区 方針付図" loading="lazy">
+      <div class="caption">04_07 柏原鳥之上地区 方針付図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_07_柏原鳥之上地区_整備計画図1.jpg" alt="柏原鳥之上地区 整備計画図1" loading="lazy">
+      <div class="caption">04_07 柏原鳥之上地区 整備計画図1</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_07_柏原鳥之上地区_整備計画図2.jpg" alt="柏原鳥之上地区 整備計画図2" loading="lazy">
+      <div class="caption">04_07 柏原鳥之上地区 整備計画図2</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_08_上広瀬西久保地区_方針付図.jpg" alt="上広瀬西久保地区 方針付図" loading="lazy">
+      <div class="caption">04_08 上広瀬西久保地区 方針付図</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_08_上広瀬西久保地区_整備計画図1.jpg" alt="上広瀬西久保地区 整備計画図1" loading="lazy">
+      <div class="caption">04_08 上広瀬西久保地区 整備計画図1</div>
+    </div>
+    <div class="map-gallery-item" onclick="openLightbox(this)">
+      <img src="images/thumb/04_08_上広瀬西久保地区_整備計画図2.jpg" alt="上広瀬西久保地区 整備計画図2" loading="lazy">
+      <div class="caption">04_08 上広瀬西久保地区 整備計画図2</div>
+    </div>
+  </div>
+
+</div> <!-- /container -->
+
+<!-- ライトボックス -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+function openLightbox(el) {
+  var img = el.querySelector('img');
+  if (!img) return;
+  // サムネイルパスからフルサイズパスを生成（thumb/*.jpg → *.png）
+  var src = img.src;
+  var fullSrc = src.replace('/thumb/', '/').replace(/\.jpg$/, '.png');
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  lbImg.src = fullSrc;
+  lbImg.onerror = function() { lbImg.src = src; }; // フルサイズがなければサムネイルを表示
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  var lb = document.getElementById('lightbox');
+  lb.classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+<footer>
+  <p>狭山市まちづくり総合情報マップ ― PLATEAU体験会・市民向けまちづくりイベント用</p>
+  <p>データソース: 狭山市公式ウェブサイト・各事業者公開情報 ｜ 作成: 2026年3月（最終更新: 3月10日）</p>
+  <p>GeoJSON 35+ファイル / CZML 5ファイル / PDF原本 15ファイル</p>
+  <p>本データの座標は概略値です。正式な境界は狭山市都市計画図を参照してください。</p>
+</footer>
+
+</body>
+</html>

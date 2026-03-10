@@ -1,0 +1,99 @@
+[
+  {
+    "id": "document",
+    "name": "圏央道IC周辺産業基盤 3D表現",
+    "version": "1.0"
+  },
+  {
+    "id": "kamihirose",
+    "name": "上広瀬西久保地区",
+    "description": "",
+    "polygon": {
+      "positions": {
+        "cartographicDegrees": [
+          139.381,
+          35.868,
+          112.7,
+          139.389,
+          35.868,
+          112.7,
+          139.389,
+          35.861,
+          112.7,
+          139.381,
+          35.861,
+          112.7
+        ]
+      },
+      "height": 112.7,
+      "extrudedHeight": 127.7,
+      "material": {
+        "solidColor": {
+          "color": {
+            "rgba": [
+              239,
+              108,
+              0,
+              150
+            ]
+          }
+        }
+      },
+      "outline": true,
+      "outlineColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          180
+        ]
+      }
+    }
+  },
+  {
+    "id": "torinoue",
+    "name": "柏原鳥之上地区",
+    "description": "",
+    "polygon": {
+      "positions": {
+        "cartographicDegrees": [
+          139.389,
+          35.87,
+          112.7,
+          139.395,
+          35.87,
+          112.7,
+          139.395,
+          35.866,
+          112.7,
+          139.389,
+          35.866,
+          112.7
+        ]
+      },
+      "height": 112.7,
+      "extrudedHeight": 127.7,
+      "material": {
+        "solidColor": {
+          "color": {
+            "rgba": [
+              239,
+              108,
+              0,
+              150
+            ]
+          }
+        }
+      },
+      "outline": true,
+      "outlineColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          180
+        ]
+      }
+    }
+  }
+]

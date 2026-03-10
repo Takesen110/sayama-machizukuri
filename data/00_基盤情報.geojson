@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.41331,
+          35.85731
+        ]
+      },
+      "properties": {
+        "01_名称": "狭山市駅",
+        "02_分類": "鉄道駅",
+        "03_路線": "西武新宿線",
+        "04_説明": "西武新宿線 狭山市駅",
+        "marker-color": "#E53935",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.42723,
+          35.83243
+        ]
+      },
+      "properties": {
+        "01_名称": "入曽駅",
+        "02_分類": "鉄道駅",
+        "03_路線": "西武新宿線",
+        "04_説明": "西武新宿線 入曽駅",
+        "marker-color": "#E53935",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.43352,
+          35.87399
+        ]
+      },
+      "properties": {
+        "01_名称": "新狭山駅",
+        "02_分類": "鉄道駅",
+        "03_路線": "西武新宿線",
+        "04_説明": "西武新宿線 新狭山駅",
+        "marker-color": "#E53935",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.39927,
+          35.84478
+        ]
+      },
+      "properties": {
+        "01_名称": "稲荷山公園駅",
+        "02_分類": "鉄道駅",
+        "03_路線": "西武新宿線",
+        "04_説明": "西武新宿線 稲荷山公園駅",
+        "marker-color": "#E53935",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.37912,
+          35.86722
+        ]
+      },
+      "properties": {
+        "01_名称": "狭山日高IC",
+        "02_分類": "高速道路IC",
+        "03_路線": "首都圏中央連絡自動車道（圏央道）",
+        "04_説明": "圏央道のインターチェンジ。周辺で産業基盤整備事業が進行中。",
+        "marker-color": "#2E7D32",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.41221,
+          35.85294
+        ]
+      },
+      "properties": {
+        "01_名称": "狭山市役所",
+        "02_分類": "行政施設",
+        "03_住所": "狭山市入間川1丁目23番5号",
+        "04_説明": "狭山市の行政の中心。都市計画課が都市マスタープランを所管。",
+        "05_公式ページ": "https://www.city.sayama.saitama.jp/",
+        "marker-color": "#37474F",
+        "marker-size": "large"
+      }
+    }
+  ]
+}

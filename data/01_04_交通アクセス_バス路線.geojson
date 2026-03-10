@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.41331,
+            35.85731
+          ],
+          [
+            139.41221,
+            35.85294
+          ],
+          [
+            139.39927,
+            35.84478
+          ],
+          [
+            139.415,
+            35.873
+          ],
+          [
+            139.42723,
+            35.83243
+          ]
+        ]
+      },
+      "properties": {
+        "01_名称": "茶の花号（市内循環バス）概略ルート",
+        "02_分類": "公共交通現況",
+        "03_説明": "狭山市内を循環する市営コミュニティバス。狭山市駅東口を起点に市内主要施設を巡回。",
+        "04_関連課題": "交通ネットワークの充実",
+        "05_公式ページ": "https://www.city.sayama.saitama.jp/kurashi/dourokotsuu/kotsu/chanohana_go/index.html",
+        "stroke": "#00BCD4",
+        "stroke-width": 5,
+        "stroke-opacity": 0.9
+      }
+    }
+  ]
+}

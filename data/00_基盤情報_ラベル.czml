@@ -1,0 +1,283 @@
+[
+  {
+    "id": "document",
+    "name": "基盤情報ラベル",
+    "version": "1.0"
+  },
+  {
+    "id": "狭山市駅",
+    "name": "狭山市駅",
+    "position": {
+      "cartographicDegrees": [
+        139.41331,
+        35.85731,
+        157.7
+      ]
+    },
+    "billboard": {
+      "scale": 0.5,
+      "heightReference": "CLAMP_TO_GROUND",
+      "verticalOrigin": "BOTTOM"
+    },
+    "label": {
+      "text": "狭山市駅",
+      "font": "bold 14px sans-serif",
+      "fillColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "backgroundColor": {
+        "rgba": [
+          229,
+          57,
+          53,
+          255
+        ]
+      },
+      "showBackground": true,
+      "pixelOffset": {
+        "cartesian2": [
+          0,
+          -20
+        ]
+      },
+      "heightReference": "CLAMP_TO_GROUND",
+      "horizontalOrigin": "CENTER",
+      "verticalOrigin": "BOTTOM"
+    }
+  },
+  {
+    "id": "入曽駅",
+    "name": "入曽駅",
+    "position": {
+      "cartographicDegrees": [
+        139.42723,
+        35.83243,
+        159.7
+      ]
+    },
+    "billboard": {
+      "scale": 0.5,
+      "heightReference": "CLAMP_TO_GROUND",
+      "verticalOrigin": "BOTTOM"
+    },
+    "label": {
+      "text": "入曽駅",
+      "font": "bold 14px sans-serif",
+      "fillColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "backgroundColor": {
+        "rgba": [
+          229,
+          57,
+          53,
+          255
+        ]
+      },
+      "showBackground": true,
+      "pixelOffset": {
+        "cartesian2": [
+          0,
+          -20
+        ]
+      },
+      "heightReference": "CLAMP_TO_GROUND",
+      "horizontalOrigin": "CENTER",
+      "verticalOrigin": "BOTTOM"
+    }
+  },
+  {
+    "id": "新狭山駅",
+    "name": "新狭山駅",
+    "position": {
+      "cartographicDegrees": [
+        139.43352,
+        35.87399,
+        137.7
+      ]
+    },
+    "billboard": {
+      "scale": 0.5,
+      "heightReference": "CLAMP_TO_GROUND",
+      "verticalOrigin": "BOTTOM"
+    },
+    "label": {
+      "text": "新狭山駅",
+      "font": "bold 14px sans-serif",
+      "fillColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "backgroundColor": {
+        "rgba": [
+          30,
+          136,
+          229,
+          255
+        ]
+      },
+      "showBackground": true,
+      "pixelOffset": {
+        "cartesian2": [
+          0,
+          -20
+        ]
+      },
+      "heightReference": "CLAMP_TO_GROUND",
+      "horizontalOrigin": "CENTER",
+      "verticalOrigin": "BOTTOM"
+    }
+  },
+  {
+    "id": "稲荷山公園駅",
+    "name": "稲荷山公園駅",
+    "position": {
+      "cartographicDegrees": [
+        139.39927,
+        35.84478,
+        148.7
+      ]
+    },
+    "billboard": {
+      "scale": 0.5,
+      "heightReference": "CLAMP_TO_GROUND",
+      "verticalOrigin": "BOTTOM"
+    },
+    "label": {
+      "text": "稲荷山公園駅",
+      "font": "bold 14px sans-serif",
+      "fillColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "backgroundColor": {
+        "rgba": [
+          30,
+          136,
+          229,
+          255
+        ]
+      },
+      "showBackground": true,
+      "pixelOffset": {
+        "cartesian2": [
+          0,
+          -20
+        ]
+      },
+      "heightReference": "CLAMP_TO_GROUND",
+      "horizontalOrigin": "CENTER",
+      "verticalOrigin": "BOTTOM"
+    }
+  },
+  {
+    "id": "狭山日高IC",
+    "name": "狭山日高IC",
+    "position": {
+      "cartographicDegrees": [
+        139.37912,
+        35.86722,
+        162.7
+      ]
+    },
+    "billboard": {
+      "scale": 0.5,
+      "heightReference": "CLAMP_TO_GROUND",
+      "verticalOrigin": "BOTTOM"
+    },
+    "label": {
+      "text": "狭山日高IC",
+      "font": "bold 14px sans-serif",
+      "fillColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "backgroundColor": {
+        "rgba": [
+          46,
+          125,
+          50,
+          255
+        ]
+      },
+      "showBackground": true,
+      "pixelOffset": {
+        "cartesian2": [
+          0,
+          -20
+        ]
+      },
+      "heightReference": "CLAMP_TO_GROUND",
+      "horizontalOrigin": "CENTER",
+      "verticalOrigin": "BOTTOM"
+    }
+  },
+  {
+    "id": "狭山市役所",
+    "name": "狭山市役所",
+    "position": {
+      "cartographicDegrees": [
+        139.41221,
+        35.85294,
+        136.7
+      ]
+    },
+    "billboard": {
+      "scale": 0.5,
+      "heightReference": "CLAMP_TO_GROUND",
+      "verticalOrigin": "BOTTOM"
+    },
+    "label": {
+      "text": "狭山市役所",
+      "font": "bold 14px sans-serif",
+      "fillColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          255
+        ]
+      },
+      "backgroundColor": {
+        "rgba": [
+          55,
+          71,
+          79,
+          255
+        ]
+      },
+      "showBackground": true,
+      "pixelOffset": {
+        "cartesian2": [
+          0,
+          -20
+        ]
+      },
+      "heightReference": "CLAMP_TO_GROUND",
+      "horizontalOrigin": "CENTER",
+      "verticalOrigin": "BOTTOM"
+    }
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "id": "document",
+    "name": "入曽駅周辺整備 3D表現",
+    "version": "1.0"
+  },
+  {
+    "id": "iriso_station",
+    "name": "入曽駅新駅舎",
+    "description": "",
+    "polygon": {
+      "positions": {
+        "cartographicDegrees": [
+          139.427,
+          35.8325,
+          109.7,
+          139.4285,
+          35.8325,
+          109.7,
+          139.4285,
+          35.8315,
+          109.7,
+          139.427,
+          35.8315,
+          109.7
+        ]
+      },
+      "height": 109.7,
+      "extrudedHeight": 129.7,
+      "material": {
+        "solidColor": {
+          "color": {
+            "rgba": [
+              229,
+              57,
+              53,
+              180
+            ]
+          }
+        }
+      },
+      "outline": true,
+      "outlineColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          180
+        ]
+      }
+    }
+  },
+  {
+    "id": "soyora",
+    "name": "そよら入曽駅前",
+    "description": "",
+    "polygon": {
+      "positions": {
+        "cartographicDegrees": [
+          139.425,
+          35.833,
+          109.7,
+          139.4268,
+          35.833,
+          109.7,
+          139.4268,
+          35.8318,
+          109.7,
+          139.425,
+          35.8318,
+          109.7
+        ]
+      },
+      "height": 109.7,
+      "extrudedHeight": 124.7,
+      "material": {
+        "solidColor": {
+          "color": {
+            "rgba": [
+              239,
+              108,
+              0,
+              180
+            ]
+          }
+        }
+      },
+      "outline": true,
+      "outlineColor": {
+        "rgba": [
+          255,
+          255,
+          255,
+          180
+        ]
+      }
+    }
+  }
+]

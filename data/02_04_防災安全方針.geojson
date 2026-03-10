@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.41221,
+          35.85294
+        ]
+      },
+      "properties": {
+        "01_名称": "防災拠点（市役所）",
+        "02_分類": "防災・安全方針",
+        "03_方針": "災害時の指揮拠点。防災無線、備蓄倉庫を整備。",
+        "marker-color": "#D32F2F",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.40974,
+          35.86248
+        ]
+      },
+      "properties": {
+        "01_名称": "防災拠点（市民会館）",
+        "02_分類": "防災・安全方針",
+        "03_方針": "大規模避難所としての機能強化。耐震化推進。",
+        "marker-color": "#D32F2F",
+        "marker-size": "large"
+      }
+    }
+  ]
+}

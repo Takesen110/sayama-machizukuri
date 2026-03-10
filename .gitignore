@@ -1,0 +1,7 @@
+# 大容量ファイルはGitHub Pagesでは不要
+images/*.png
+pdf/
+irumagawa/
+*.pyc
+__pycache__/
+.DS_Store

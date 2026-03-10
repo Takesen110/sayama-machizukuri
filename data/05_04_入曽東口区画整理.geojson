@@ -1,0 +1,59 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              139.4275,
+              35.834
+            ],
+            [
+              139.431,
+              35.834
+            ],
+            [
+              139.4315,
+              35.832
+            ],
+            [
+              139.431,
+              35.8305
+            ],
+            [
+              139.4275,
+              35.8305
+            ],
+            [
+              139.427,
+              35.832
+            ],
+            [
+              139.4275,
+              35.834
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "01_名称": "入曽駅東口土地区画整理事業",
+        "02_分類": "主要まちづくり事業",
+        "03_状態": "進行中",
+        "04_概要": "入曽駅東口駅前の約1.9haにおける土地区画整理事業。駅前広場や区画道路の整備を行い、東口の利便性向上を図る。",
+        "05_面積": "約1.9ha",
+        "06_主要施設": "東口駅前広場（約3,000㎡）、区画道路",
+        "07_事業主体": "狭山市",
+        "08_公式ページ": "https://www.city.sayama.saitama.jp/shisei/shisaku/tosikeikaku/irisoeki-syuhen/iriso_kukakuseiri.html",
+        "09_情報ページ": "index.html#projects",
+        "fill": "#D32F2F",
+        "fill-opacity": 0.3,
+        "stroke": "#B71C1C",
+        "stroke-width": 2,
+        "stroke-opacity": 0.9
+      }
+    }
+  ]
+}

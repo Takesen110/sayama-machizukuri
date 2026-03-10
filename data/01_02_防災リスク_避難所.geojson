@@ -1,0 +1,195 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.39688,
+          35.85451
+        ]
+      },
+      "properties": {
+        "01_名称": "入間川小学校",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.43369,
+          35.85284
+        ]
+      },
+      "properties": {
+        "01_名称": "狭山台小学校",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.44534,
+          35.86043
+        ]
+      },
+      "properties": {
+        "01_名称": "堀兼小学校",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.42395,
+          35.87847
+        ]
+      },
+      "properties": {
+        "01_名称": "奥富小学校",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.38216,
+          35.85904
+        ]
+      },
+      "properties": {
+        "01_名称": "水富小学校",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4057,
+          35.87899
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原小学校",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4308,
+          35.86537
+        ]
+      },
+      "properties": {
+        "01_名称": "新狭山小学校",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.40974,
+          35.86248
+        ]
+      },
+      "properties": {
+        "01_名称": "市民会館",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.41115,
+          35.85843
+        ]
+      },
+      "properties": {
+        "01_名称": "中央公民館",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4313,
+          35.85548
+        ]
+      },
+      "properties": {
+        "01_名称": "保健センター",
+        "02_分類": "指定避難所",
+        "03_説明": "狭山市指定避難所。災害時の避難先として指定。",
+        "04_関連課題": "安全・安心の確保",
+        "05_公式ページ": "https://sayama-portal.jp/sayama_contents/?cmd=shelter",
+        "marker-color": "#FF9800",
+        "marker-size": "small"
+      }
+    }
+  ]
+}

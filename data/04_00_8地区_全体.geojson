@@ -1,0 +1,142 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4133,
+          35.8836
+        ]
+      },
+      "properties": {
+        "01_名称": "下川原地区",
+        "02_分類": "住居系",
+        "03_面積": "約4.0ha",
+        "marker-color": "#7B1FA2",
+        "marker-size": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.408,
+          35.876
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原農住組合地区",
+        "02_分類": "住居系",
+        "03_面積": "約9.7ha",
+        "marker-color": "#7B1FA2",
+        "marker-size": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.40911,
+          35.87943
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原ニュータウン地区",
+        "02_分類": "住居系",
+        "03_面積": "約43.5ha",
+        "marker-color": "#7B1FA2",
+        "marker-size": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4183,
+          35.8898
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原新田地区",
+        "02_分類": "住居系",
+        "03_面積": "約9.0ha",
+        "marker-color": "#7B1FA2",
+        "marker-size": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.4543,
+          35.8325
+        ]
+      },
+      "properties": {
+        "01_名称": "フラワーヒル地区",
+        "02_分類": "住居系",
+        "03_面積": "約11.9ha",
+        "marker-color": "#7B1FA2",
+        "marker-size": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.393887,
+          35.87443
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原北地区",
+        "02_分類": "産業系",
+        "03_面積": "約6.5ha",
+        "04_地区構成": "A地区（大規模工業・流通）約4.7ha / B地区（小規模工業・流通）約1.8ha",
+        "marker-color": "#EF6C00",
+        "marker-size": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.3995,
+          35.8780
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原鳥之上地区",
+        "02_分類": "産業系",
+        "03_面積": "8.2ha",
+        "marker-color": "#EF6C00",
+        "marker-size": "medium"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.385,
+          35.865
+        ]
+      },
+      "properties": {
+        "01_名称": "上広瀬西久保地区",
+        "02_分類": "産業系",
+        "03_面積": "11.3ha",
+        "marker-color": "#EF6C00",
+        "marker-size": "medium"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.42723,
+          35.83243
+        ]
+      },
+      "properties": {
+        "01_名称": "入曽まちづくりの会",
+        "02_分類": "市民協働",
+        "03_方針": "入曽駅周辺整備に市民の声を反映するまちづくり活動。",
+        "04_公式ページ": "https://irisomachi.com/",
+        "marker-color": "#AB47BC",
+        "marker-size": "large"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.40911,
+          35.87943
+        ]
+      },
+      "properties": {
+        "01_名称": "柏原ニュータウン NPO活動拠点",
+        "02_分類": "市民協働",
+        "03_方針": "コミュニティカフェ「ゆうあい」を拠点とした住民の支え合い活動。住民主体のまちづくりの先進事例。",
+        "marker-color": "#AB47BC",
+        "marker-size": "large"
+      }
+    }
+  ]
+}
