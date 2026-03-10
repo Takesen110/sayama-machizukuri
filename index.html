@@ -148,6 +148,19 @@
   .region-card h4 { font-size: 1rem; margin-bottom: 0.4rem; }
   .region-card p { font-size: 0.88rem; }
   .region-card .policy { margin-top: 0.5rem; padding: 0.5rem 0.8rem; background: #f1f8e9; border-radius: 6px; font-size: 0.85rem; }
+  .region-card .region-img {
+    margin-top: 0.8rem; border-radius: 6px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.1); transition: transform 0.2s;
+  }
+  .region-card .region-img:hover { transform: scale(1.02); box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
+  .region-card .region-img img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  /* 事業カード画像 */
+  .project-img {
+    margin-top: 0.8rem; border-radius: 8px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s;
+  }
+  .project-img:hover { transform: scale(1.01); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+  .project-img img { width: 100%; height: auto; display: block; }
 
   /* 地区計画 */
   .district-card {
@@ -355,6 +368,11 @@
     </p>
   </div>
 
+  <div class="project-img" style="max-width:600px; margin:1.5rem auto;" onclick="openLightbox(this)">
+    <img src="images/thumb/02_00_将来都市構造図.jpg" alt="将来都市構造図" loading="lazy">
+    <p style="text-align:center; font-size:0.8rem; color:var(--text-sub); margin-top:0.4rem;">将来都市構造図（第2次狭山市都市計画マスタープランより）</p>
+  </div>
+
   <h3 class="section-subtitle">全体構想 ― まちづくりの基本方針</h3>
 
   <div class="theme-grid">
@@ -399,36 +417,42 @@
       <h4>入間川地域</h4>
       <p>狭山市駅を核とした商業・業務・行政の中心地域。スカイテラス再開発が完成し、市の玄関口としての機能が充実。入間川河川敷や智光山公園などの自然資源も豊富で、七夕まつりの開催地でもある。</p>
       <div class="policy"><strong>方針:</strong> にぎわいと交流のまちづくり ― 中心市街地の活性化と入間川の水辺空間を活用した魅力あるまちの形成</div>
+      <div class="region-img" onclick="openLightbox(this)"><img src="images/thumb/03_01_入間川地区_風景.jpg" alt="入間川地域の風景" loading="lazy"></div>
     </div>
     <div class="region-card">
       <div class="color-bar" style="background:#00ACC1;"></div>
       <h4>入曽地域</h4>
       <p>入曽駅周辺整備事業が進行中で、大規模なまちの変革期にある地域。2025年に新駅舎・東西自由通路が供用開始、複合商業施設「そよら入曽駅前」もオープン。東口土地区画整理事業も進行中。</p>
       <div class="policy"><strong>方針:</strong> 駅周辺の整備と生活利便性の向上 ― 東西一体的な駅前拠点の形成と住環境の充実</div>
+      <div class="region-img" onclick="openLightbox(this)"><img src="images/thumb/03_02_入曽地区_風景.jpg" alt="入曽地域の風景" loading="lazy"></div>
     </div>
     <div class="region-card">
       <div class="color-bar" style="background:#43A047;"></div>
       <h4>堀兼地域</h4>
       <p>市東部の住宅地域。狭山茶の茶畑が広がる田園的景観が特徴的で、武蔵野の面影を色濃く残す。堀兼・上赤坂公園など緑の拠点がある。</p>
       <div class="policy"><strong>方針:</strong> 緑豊かな住環境の保全と農業振興 ― 狭山茶の景観を守りながら良好な住宅地を維持</div>
+      <div class="region-img" onclick="openLightbox(this)"><img src="images/thumb/03_03_堀兼地区_風景.jpg" alt="堀兼地域の風景" loading="lazy"></div>
     </div>
     <div class="region-card">
       <div class="color-bar" style="background:#8BC34A;"></div>
       <h4>奥富地域</h4>
       <p>市西部、入間川沿いの自然豊かな地域。農地と住宅が調和した落ち着いた住環境が特徴。入間川の水辺景観を身近に感じられる。</p>
       <div class="policy"><strong>方針:</strong> 自然と共生する住環境の保全 ― 河川・農地との共存を基本とした住まいの環境づくり</div>
+      <div class="region-img" onclick="openLightbox(this)"><img src="images/thumb/03_04_奥富地区_風景.jpg" alt="奥富地域の風景" loading="lazy"></div>
     </div>
     <div class="region-card">
       <div class="color-bar" style="background:#FFB300;"></div>
       <h4>柏原地域</h4>
       <p>市北部。狭山工業団地、圏央道狭山日高IC周辺の産業エリアを含む。新狭山駅周辺は住宅・商業の複合地域。8つの地区計画のうち6つがこの地域に集中しており、計画的なまちづくりが最も進む。</p>
       <div class="policy"><strong>方針:</strong> 産業基盤の強化と住環境の両立 ― 工業団地の拡張と周辺住環境の調和を推進</div>
+      <div class="region-img" onclick="openLightbox(this)"><img src="images/thumb/03_05_柏原地区_風景.jpg" alt="柏原地域の風景" loading="lazy"></div>
     </div>
     <div class="region-card">
       <div class="color-bar" style="background:#26A69A;"></div>
       <h4>水富地域</h4>
       <p>市最西部。入間川と飯能市に隣接する自然環境が豊かな地域。河川敷の広大な緑地帯が広がる。</p>
       <div class="policy"><strong>方針:</strong> 自然環境の保全と居住環境の維持 ― 入間川上流域の自然を守りながら安心できる住まいを</div>
+      <div class="region-img" onclick="openLightbox(this)"><img src="images/thumb/03_06_水富地区_風景.jpg" alt="水富地域の風景" loading="lazy"></div>
     </div>
   </div>
 
@@ -442,6 +466,9 @@
     <h3>入曽駅周辺整備事業</h3>
     <p>西武新宿線入曽駅の橋上駅舎化・東西自由通路（70m）整備、入間小学校跡地への複合商業施設「そよら入曽駅前」誘致、東口土地区画整理事業（約1.9ha）など、入曽駅周辺の総合的なまちづくり事業。</p>
     <p><strong>完成要素:</strong> 橋上駅舎（2025年3月29日供用開始）、東西自由通路、そよら入曽駅前（2025年3月21日開業・イオンリテール運営、敷地10,255㎡）、東口駅前広場（約3,000㎡）、西口駅前広場</p>
+    <div class="project-img" onclick="openLightbox(this)">
+      <img src="images/thumb/05_01_入曽駅周辺整備_イメージ.jpg" alt="入曽駅周辺整備 完成イメージ・現況写真" loading="lazy">
+    </div>
     <div class="note" style="margin-top:0.7rem;">
       <strong>パース図・完成イメージ:</strong> 狭山市公式サイトに完成イメージQ&Aや工事経過写真が掲載されています。
     </div>
