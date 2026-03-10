@@ -236,10 +236,42 @@
     border-top: 1px solid var(--border); margin-top: 2rem;
   }
 
+  /* 3Dマップ埋め込み */
+  .map-embed {
+    background: var(--card-bg); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12); margin: 1.5rem 0;
+  }
+  .map-embed iframe {
+    width: 100%; height: 500px; border: none; display: block;
+  }
+  .map-embed .map-embed-footer {
+    padding: 0.8rem 1.2rem; background: linear-gradient(135deg, #1a3a1c, var(--primary));
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .map-embed .map-embed-footer span { color: rgba(255,255,255,0.85); font-size: 0.85rem; }
+  .map-embed .map-embed-footer a {
+    color: white; background: rgba(255,255,255,0.2); padding: 0.4rem 1rem;
+    border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: bold;
+    transition: background 0.2s;
+  }
+  .map-embed .map-embed-footer a:hover { background: rgba(255,255,255,0.35); }
+  .map-embed-fallback {
+    display: none; padding: 3rem 1.5rem; text-align: center;
+    background: linear-gradient(135deg, #1a3a1c 0%, #2c5f2d 100%); color: white;
+  }
+  .map-embed-fallback h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .map-embed-fallback p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 1rem; }
+  .map-embed-fallback a {
+    display: inline-block; background: var(--accent); color: #1a3a1c; padding: 0.6rem 1.5rem;
+    border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.95rem;
+  }
+
   /* 印刷対応 */
   @media print {
     header { background: #333 !important; -webkit-print-color-adjust: exact; }
     .card, .region-card, .district-card, .theme-card { break-inside: avoid; }
+    .map-embed iframe { display: none; }
+    .map-embed-fallback { display: block !important; }
   }
 </style>
 </head>
@@ -258,6 +290,7 @@
   <nav class="toc">
     <h3>目次</h3>
     <ol>
+      <li><a href="#map3d">3Dまちづくりマップ（torinome Base）</a></li>
       <li><a href="#overview">マスタープラン概要 ― 市の概況と課題</a></li>
       <li><a href="#themes">取り組みテーマ ― 将来都市像と基本方針</a></li>
       <li><a href="#regions">地域別構想 ― 6地域のまちづくり方針</a></li>
@@ -268,6 +301,33 @@
       <li><a href="#gallery">計画図ギャラリー</a></li>
     </ol>
   </nav>
+
+  <!-- ============================================================ -->
+  <!-- 3Dまちづくりマップ -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="map3d">3Dまちづくりマップ</h2>
+
+  <p style="margin-bottom:1rem; font-size:0.93rem;">
+    以下の地区計画・主要事業・市域データなどをtorinome Base上で3D可視化しています。マウスドラッグで視点操作、スクロールでズームできます。
+  </p>
+
+  <div class="map-embed">
+    <iframe src="https://xr.torinome.world/scenes/44d35fe7-9247-459a-97ea-fd3c2cdfdf71"
+            allow="fullscreen; geolocation"
+            loading="lazy"
+            title="狭山市まちづくり3Dマップ（torinome Base）"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+    </iframe>
+    <div class="map-embed-fallback">
+      <h3>狭山市まちづくり 3Dマップ</h3>
+      <p>torinome Base上でGeoJSON・CZMLデータを3D表示しています</p>
+      <a href="https://xr.torinome.world/scenes/44d35fe7-9247-459a-97ea-fd3c2cdfdf71" target="_blank">3Dマップを開く →</a>
+    </div>
+    <div class="map-embed-footer">
+      <span>Powered by torinome Base（HoloLab Inc.）</span>
+      <a href="https://xr.torinome.world/scenes/44d35fe7-9247-459a-97ea-fd3c2cdfdf71" target="_blank">全画面で開く →</a>
+    </div>
+  </div>
 
   <!-- ============================================================ -->
   <!-- 1. マスタープラン概要 -->
